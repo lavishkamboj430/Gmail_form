@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Message</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .outer-div {
+            background: #ffffff;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .mail form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .mail input,
+        .mail textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .mail input:focus,
+        .mail textarea:focus {
+            border-color: #667eea;
+        }
+
+        .mail textarea {
+            resize: none;
+            height: 100px;
+        }
+
+        .mail button {
+            background: #667eea;
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .mail button:hover {
+            background: #5a67d8;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <header>
+            <h1>Send Message</h1>
+        </header>
+
+        <div class="outer-div">
+            <div class="mail">
+                <form action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="2c85aff9-2228-48ee-bae9-9d2477511377">
+                    <input type="hidden" name="subject" value="New Submission from Web3Forms">
+
+                    <input type="text" placeholder="Your Name" name="name" required>
+                    <input type="email" placeholder="Your Email" name="email" required>
+                    <textarea name="message" placeholder="Your Message" required></textarea>
+
+                    <button type="submit">Submit Form</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
